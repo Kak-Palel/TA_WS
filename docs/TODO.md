@@ -1,0 +1,14 @@
+- [ ] Reorganize directories according to `README.md`
+- [ ] Create .gitignore and setup git submodule
+- [ ] Make github for this workspace
+- [ ] Try finetuned boxer + yolo on controlled scenario
+- [ ] Reform proposal wording and images (method will be revised later separately) so it is not an AI slop anymore
+- [ ] Create pytorch model class for the proposed model 
+- [ ] Train proposed model on heavily subsidized 2 wheel representation nuscenes
+- [ ] Actually label my own dataset (this will require a lot more steps to expans)
+- [ ] Finetune yolo and boxer on my own dataset as eval (the result shall remain private)
+- [ ] Create pytorch dataset class for my own dataset
+- [ ] Train my own model on my own dataset
+- [x] Find 5 participants on controlled scenario
+- [x] Create snapshot script at omoda's palel01 for controlled scenario evaluation (script should have 2 output dir, one with all lidar and all camera, and another with just one lidar and one camera)
+- [x] Do the controlled scenario stuff

@@ -1,0 +1,7 @@
+*__pycache__
+*.vscode
+weights/*
+thirdparty/*
+data/*
+snapshot_res/
+tes_snapshot/
