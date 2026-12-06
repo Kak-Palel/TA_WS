@@ -1,6 +1,6 @@
 from utils.leopard_camera import load_camera_model
 from utils.boxer import Boxer, annotate_image, extract_yolo_results
-from boxer_nuscenes.src.inference_wrapper import BoxerNuScenes
+from thirdparty.boxer_nuscenes.src.inference_wrapper import BoxerNuScenes
 import open3d as o3d
 import numpy as np
 import cv2 as cv
@@ -69,6 +69,7 @@ while True:
     if cv.waitKey(1) & 0xFF == ord('q'):
         break
 
+OUTPUT_DIR = None
 if OUTPUT_DIR is not None:
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     cv.imwrite(os.path.join(OUTPUT_DIR, f"2d_{DATA_NAME}.png"), draw_img)

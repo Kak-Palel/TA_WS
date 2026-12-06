@@ -34,14 +34,14 @@ if "utils" in sys.modules and hasattr(sys.modules["utils"], "__path__"):
     if str(_BOXER_UTILS) not in _utils_path:
         _utils_path.append(str(_BOXER_UTILS))
 
-from boxernet.boxernet import BoxerNet  # noqa: E402
-from loaders.base_loader import BaseLoader  # noqa: E402
-from utils.demo_utils import CKPT_PATH, DEFAULT_BOXERNET_CKPT  # noqa: E402
-from utils.image import draw_bb3s, put_text, render_bb2  # noqa: E402
-from utils.taxonomy import load_text_labels  # noqa: E402
-from utils.tw.obb import BB3D_LINE_ORDERS, ObbTW  # noqa: E402
-from utils.tw.pose import PoseTW  # noqa: E402
-from utils.tw.tensor_utils import pad_string, string2tensor  # noqa: E402
+from thirdparty.boxer.boxernet.boxernet import BoxerNet  # noqa: E402
+from thirdparty.boxer.loaders.base_loader import BaseLoader  # noqa: E402
+from thirdparty.boxer.utils.demo_utils import CKPT_PATH, DEFAULT_BOXERNET_CKPT  # noqa: E402
+from thirdparty.boxer.utils.image import draw_bb3s, put_text, render_bb2  # noqa: E402
+from thirdparty.boxer.utils.taxonomy import load_text_labels  # noqa: E402
+from thirdparty.boxer.utils.tw.obb import BB3D_LINE_ORDERS, ObbTW  # noqa: E402
+from thirdparty.boxer.utils.tw.pose import PoseTW  # noqa: E402
+from thirdparty.boxer.utils.tw.tensor_utils import pad_string, string2tensor  # noqa: E402
 
 # Default Leopard camera FOV (degrees) matching utils/leopard_camera.py
 DEFAULT_CAMERA_FOV: float = 120.0

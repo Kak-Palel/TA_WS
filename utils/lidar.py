@@ -9,6 +9,7 @@ messages in ROS2.
 
 from pathlib import Path
 from typing import Any, List, Optional, Sequence, Tuple, Union
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -36,6 +37,8 @@ except ImportError:
     Header = Any
     Marker = Any
     MarkerArray = Any
+
+from utils.misc import build_ros_header as _build_ros_header
 
 # Default ROS2 LiDAR frame ID used across the project (e.g., data_viewer.py)
 DEFAULT_LIDAR_FRAME_ID: str = "lidartengah"
@@ -280,42 +283,6 @@ def read_bin(
         points = np.ascontiguousarray(points[np.isfinite(points).all(axis=1)], dtype=np.float32)
 
     return points
-
-
-def _build_ros_header(
-    node: Optional[Node],
-    frame_id: str,
-    stamp: Optional[Any] = None,
-    header: Optional[Header] = None,
-) -> Header:
-    """
-    Build or normalize a `std_msgs.msg.Header` from a node clock, `frame_id`, and optional `stamp`.
-
-    Parameters:
-        node (Optional[rclpy.node.Node]): Active ROS2 node for clock timestamp lookup when needed.
-        frame_id (str): Default TF frame ID when `header` is `None` or has empty `frame_id`.
-        stamp (Optional[builtin_interfaces.msg.Time]): Optional timestamp override.
-        header (Optional[std_msgs.msg.Header]): Optional pre-constructed header.
-
-    Output:
-        std_msgs.msg.Header: Populated ROS2 header.
-    """
-    if header is not None:
-        message_header = header
-        if not message_header.frame_id:
-            message_header.frame_id = frame_id
-        if stamp is not None:
-            message_header.stamp = stamp
-        return message_header
-
-    message_header = Header()
-    message_header.frame_id = frame_id
-    if stamp is not None:
-        message_header.stamp = stamp
-    elif node is not None:
-        message_header.stamp = node.get_clock().now().to_msg()
-    return message_header
-
 
 def _boxes7d_to_corners(boxes_7d: np.ndarray) -> np.ndarray:
     """
@@ -727,6 +694,53 @@ def publish_3d_bboxes(
 
     publisher.publish(marker_array)
     return marker_array
+
+def publish_idd3d_label(
+    node: Node,
+    publisher: Publisher,
+    labels: list,
+    frame_id: str = "map",
+    stamp: Optional[Any] = None,
+    header: Optional[Header] = None,
+    ns: str = "idd3d_labels",
+    line_width: float = 0.05,
+    alpha: float = 0.5,
+    color: Optional[tuple] = None,
+    show_labels: bool = True,
+    lifetime_sec: float = 0.0
+) -> Union[MarkerArray, Marker]:
+    """
+    Publish 3D bounding boxes as visualization markers.
+
+    Parameters:
+        node (rclpy.node.Node): Active ROS2 node for clock timestamp lookup.
+        publisher (rclpy.publisher.Publisher): Publisher for MarkerArray messages.
+        labels (list): List of the label json in idd3d format.
+    """
+
+    boxes = [
+        [
+            label["psr"]["position"]["x"],
+            label["psr"]["position"]["y"],
+            label["psr"]["position"]["z"],
+            label["psr"]["scale"]["x"],
+            label["psr"]["scale"]["y"],
+            label["psr"]["scale"]["z"],
+            label["psr"]["rotation"]["z"]
+        ]
+        for label in labels
+    ]
+    corners = _boxes7d_to_corners(np.array(boxes)) if len(boxes) > 0 else np.empty((0, 8, 3))
+    labels = [label["obj_type"] for label in labels]
+    scores = [1.0 for _ in labels]  # Human annotated labels
+
+    all_labels = SimpleNamespace(
+        corners=corners,
+        labels=labels,
+        scores=scores
+    )
+
+    return publish_3d_bboxes(node, publisher, all_labels, frame_id=frame_id, stamp=stamp, header=header, ns=ns, line_width=line_width, alpha=alpha, color=color, show_labels=show_labels, lifetime_sec=lifetime_sec)
 
 
 def publish_ray(

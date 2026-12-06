@@ -3,5 +3,8 @@
 weights/*
 thirdparty/*
 data/*
+!data/idd_3d
+data/idd_3d/*
+!data/idd_3d/*.py
 snapshot_res/
 tes_snapshot/
