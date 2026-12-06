@@ -12,7 +12,7 @@ this include raw data and a bunch of scripts to do conversion and some quick uti
 - pytorch dataset classes that can be an input to pytorch dataloaders
 the scripts should be in the scripts utility
 
-3. scripts
+3. src
 I think we should separate this into different directories. scripts for dataset conversions, dataset preprocessing, model training, visualization scripts, eval, and misc for scripts like `build_gicp_odomery.py`, `create_box.py`, and also `apalahini.py`.
 
 4. thirdparty

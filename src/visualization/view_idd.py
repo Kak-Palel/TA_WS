@@ -9,7 +9,7 @@ from visualization_msgs.msg import MarkerArray
 import cv2 as cv
 import numpy as np
 
-dataset_path = "/home/olel/Projects/TA/data/idd-3d/train_val"
+dataset_path = "/home/olel/Projects/TA/data/idd_3d/train_val"
 all_datasets = os.listdir(dataset_path)
 dataset_ids = np.unique([s.split("_")[0] for s in all_datasets])
 seq_numbers = np.array([int(s.split("_")[-1]) for s in all_datasets])

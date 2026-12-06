@@ -2,9 +2,6 @@
 *.vscode
 weights/*
 thirdparty/*
-data/*
-!data/idd_3d
-data/idd_3d/*
-!data/idd_3d/*.py
+data/
 snapshot_res/
 tes_snapshot/
