@@ -24,7 +24,9 @@ class IDD3DDataset(Dataset):
         dataset_name = f"{self.indexes[idx][0]}_seq_{self.indexes[idx][1]}"
         index_str = self.indexes[idx][2]
 
-        pcl = read_pcd(os.path.join(self.data_dir, dataset_name, "lidar", f"{index_str}.pcd"))
+        print(os.path.join(self.data_dir, dataset_name, "label", f"{index_str}.json"))
+
+        pcl = read_pcd(os.path.join(self.data_dir, dataset_name, "lidar", f"{index_str}.pcd"), include_intensity=True)
         img0 = cv.imread(os.path.join(self.data_dir, dataset_name, "camera", "cam0", f"{index_str}.png"))
         img1 = cv.imread(os.path.join(self.data_dir, dataset_name, "camera", "cam1", f"{index_str}.png"))
         img2 = cv.imread(os.path.join(self.data_dir, dataset_name, "camera", "cam2", f"{index_str}.png"))
@@ -54,17 +56,9 @@ class IDD3DDataset(Dataset):
 
 #     all_indexes = np.load(index_file)
 
-#     train_size = int(0.8 * len(all_indexes))
-#     val_size = int(0.15 * len(all_indexes))
+#     dataset = IDD3DDataset(all_indexes)
 
-#     train_index = all_indexes[:train_size]
-#     val_index = all_indexes[train_size:train_size + val_size]
-#     test_index = all_indexes[train_size + val_size:]
-
-#     train_data = IDD3DDataset(train_index)
-#     test_data = IDD3DDataset(test_index)
-#     val_data = IDD3DDataset(val_index)
-
-#     print(len(train_data))
-#     print(len(test_data))
-#     print(len(val_data))
+#     # dataset[8206]
+#     from tqdm import tqdm
+#     for i in tqdm(range(9557, 10457)):
+#         dataset[i]
